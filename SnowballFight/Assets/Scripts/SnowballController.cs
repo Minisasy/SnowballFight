@@ -27,13 +27,9 @@ public class SnowballController : NetworkBehaviour
     private bool rotateNegative = false;
     private float newRotation;
 
-    private ObjectPool pool;
-    private GameObject spawnedSnowball;
-
     private void Start()
     {
         snowball.transform.localScale = Vector3.zero;
-        pool = FindAnyObjectByType<ObjectPool>();
     }
     void Update()
     {
@@ -52,13 +48,13 @@ public class SnowballController : NetworkBehaviour
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && isLocalPlayer)
         {
             held = true;
             //ThrowSnowball();
             CmdFire();
         }
-        if (context.canceled)
+        if (context.canceled && isLocalPlayer)
         {
             held = false;
         }
@@ -68,7 +64,7 @@ public class SnowballController : NetworkBehaviour
     {
         if (lookingAtSnow && held)
         {
-            ActivateSnowball(true);
+            //ActivateSnowball(true);
             snowball.transform.localScale = Vector3.zero;
             newScale += sizeSpeed * Time.deltaTime;
             if (newScale >= maxSize)
@@ -118,11 +114,15 @@ public class SnowballController : NetworkBehaviour
     void CmdFire()
     {
 
-        if (lookingAtSnow == false && snowball.activeSelf == true)
+        if (lookingAtSnow == false && snowball.transform.localScale != Vector3.zero)
         {
-            GameObject projectile = ObjectPool.singleton.Get(camera.transform.position, camera.transform.rotation);
+            GameObject projectile = SnowballPool.singleton.Get(camera.transform.position + (camera.transform.forward * 0.5f), camera.transform.rotation);
             NetworkServer.Spawn(projectile);
+            projectile.GetComponent<Rigidbody>().isKinematic = false;
+            projectile.GetComponent<Rigidbody>().linearVelocity = Vector3.zero;
             projectile.GetComponent<Rigidbody>().AddForce(camera.transform.forward * 10f, ForceMode.Impulse);
+            snowballMax = false;
+            newScale = 0f;
         }
     }
 

@@ -1,16 +1,16 @@
 using Mirror;
 using UnityEngine;
 
-public class ObjectPool : NetworkBehaviour
+public class EffectPool : NetworkBehaviour
 {
-    public static ObjectPool singleton;
+    public static EffectPool singleton;
 
     [Header("Settings")]
-    public GameObject prefab;
+    [SerializeField] GameObject prefab;
 
     [Header("Debug")]
-    public int currentCount;
-    public Pool<GameObject> pool;
+    [SerializeField] int currentCount;
+    [SerializeField] Pool<GameObject> pool;
 
     void Start()
     {
@@ -71,39 +71,4 @@ public class ObjectPool : NetworkBehaviour
         // add back to pool
         pool.Return(spawned);
     }
-
-
-    //[SerializeField] GameObject[] objects;
-
-    //private int itemCount;
-
-    //public void SpawnSnowball(Transform snowballTransform, int spawnItemCount, out GameObject lastSpawned)
-    //{
-    //    lastSpawned = null;
-    //    for (int i = 0; i < objects.Length; i++)
-    //    {
-    //        if (objects[i].activeInHierarchy == false)
-    //        {
-    //            objects[i].transform.position = snowballTransform.position;
-    //            objects[i].transform.rotation = snowballTransform.rotation;
-
-    //            //ActivateSnowball(objects[i]);
-    //            objects[i].SetActive(true);
-
-    //            itemCount++;
-    //            if (itemCount >= spawnItemCount)
-    //            {
-    //                itemCount = 0;
-    //                lastSpawned = objects[i];
-    //                return;
-    //            }
-    //        }
-    //    }
-    //}
-
-    //[ClientRpc]
-    //private void ActivateSnowball(GameObject ball)
-    //{
-    //    ball.SetActive(true);
-    //}
 }

@@ -17,8 +17,7 @@ GameObject:
   - component: {fileID: 3371395647161422259}
   - component: {fileID: 613308572418339891}
   - component: {fileID: 523592661447107809}
-  - component: {fileID: -8609634668834052900}
-  - component: {fileID: 2797320515442942580}
+  - component: {fileID: 5358565191117354123}
   m_Layer: 0
   m_Name: GamePlayer
   m_TagString: Untagged
@@ -205,9 +204,9 @@ MonoBehaviour:
     m_ActionName: 'Player/Sprint[/Keyboard/shift]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2797320515442942580}
-        m_TargetAssemblyTypeName: SnowballController, Assembly-CSharp
-        m_MethodName: OnInteract
+      - m_Target: {fileID: 5358565191117354123}
+        m_TargetAssemblyTypeName: SnowballSystem, Assembly-CSharp
+        m_MethodName: OnShoot
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -302,7 +301,7 @@ MonoBehaviour:
   rotationSensitivity: 0.01
   positionPrecision: 0.01
   scalePrecision: 0.01
---- !u!114 &-8609634668834052900
+--- !u!114 &5358565191117354123
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -311,32 +310,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 3566460904111132578}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfd17df2f8cb6ca41991cfd77b960e79, type: 3}
+  m_Script: {fileID: 11500000, guid: a6f49c09c1345b843a8d8c5784bff5a0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetworkGamePlayer
-  syncDirection: 0
-  syncMode: 0
-  syncInterval: 0
---- !u!114 &2797320515442942580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3566460904111132578}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c91022c0e506b1c4eb512af5a86189b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SnowballController
-  camera: {fileID: 6972430314767828096}
-  interactLayer:
+  m_EditorClassIdentifier: Assembly-CSharp::SnowballSystem
+  bullet: {fileID: 6911455750327314257, guid: 47d282efa6e506540a8ff60829b6d920, type: 3}
+  shootForce: 50
+  upwardForce: 4
+  damage: 0
+  timeBetweenShooting: 0.1
+  spread: 3
+  range: 20
+  reloadTime: 1
+  timeBetweenShots: 1
+  magSize: 1
+  bulletsPerTap: 1
+  allowButtonHold: 0
+  fpsCamera: {fileID: 4777718140890891096}
+  attackPoint: {fileID: 6534226122377188650}
+  whatIsEnemy:
     serializedVersion: 2
-    m_Bits: 64
-  interactRange: 2
-  maxSize: 0.4
-  snowball: {fileID: 7512709804745020960}
-  speed: 0.25
+    m_Bits: 4294967295
 --- !u!1 &6972430314767828096
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,7 +631,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6534226122377188650
 Transform:
   m_ObjectHideFlags: 0
@@ -649,7 +642,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.8}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3655108739257697335}

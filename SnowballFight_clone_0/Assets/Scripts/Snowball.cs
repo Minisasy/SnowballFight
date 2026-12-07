@@ -7,11 +7,23 @@ public class Snowball : MonoBehaviour
 
     [SerializeField] float timer = 10f;
 
+    [SerializeField] GameObject snowballMesh;
+    [SerializeField] GameObject snowballEffect;
+    [SerializeField] SphereCollider coll;
+
+    Rigidbody rb;
+
     private bool timerFinished = false;
     private void OnEnable()
     {
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody>();
+        }
         timeRemaining = timer;
         timerFinished = false;
+        snowballMesh.SetActive(true);
+        coll.enabled = true;
     }
 
     void Update()
@@ -26,9 +38,29 @@ public class Snowball : MonoBehaviour
 
             if (!timerFinished)
             {
+                snowballMesh.SetActive(false);
+                snowballEffect.SetActive(true);
+                rb.isKinematic = true;
+                coll.enabled = false;
                 timerFinished = true;
-                DestroySelf();
             }
+        }
+
+        if (timerFinished && snowballEffect.gameObject.activeSelf == false)
+        {
+            DestroySelf();
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Respawn"))
+        {
+            snowballMesh.SetActive(false);
+            snowballEffect.SetActive(true);
+            rb.isKinematic = true;
+            coll.enabled = false;
+            timerFinished = true;
         }
     }
 
@@ -37,6 +69,6 @@ public class Snowball : MonoBehaviour
     {
         // return to prefab pool
         NetworkServer.UnSpawn(gameObject);
-        ObjectPool.singleton.Return(gameObject);
+        SnowballPool.singleton.Return(gameObject);
     }
 }
